@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="kr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 비서 시작 가이드 | 피클 AI & 뮤즈 AI</title>
+<meta name="description" content="매일 아침 브리핑부터 웹 작업 대행까지. 피클 AI와 뮤즈 AI를 3분 만에 시작하는 방법과 실전 꿀팁.">
+<style>
+:root{
+  --bg:#07080d;
+  --bg2:#0b0e16;
+  --card:rgba(255,255,255,.045);
+  --card-strong:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10);
+  --line-soft:rgba(255,255,255,.06);
+  --text:#f4f6fb;
+  --muted:#a8b0c2;
+  --muted2:#7c869b;
+  --pickle:#57e39a;
+  --pickle-deep:#12b981;
+  --muse:#a78bfa;
+  --muse-deep:#7c5cff;
+  --gold:#ffcf6b;
+  --radius:22px;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  line-height:1.62;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(900px 600px at 12% -8%, rgba(87,227,154,.16), transparent 62%),
+    radial-gradient(820px 620px at 88% 4%, rgba(124,92,255,.20), transparent 64%),
+    radial-gradient(900px 700px at 50% 58%, rgba(255,207,107,.07), transparent 66%),
+    linear-gradient(180deg,#07080d 0%,#080a12 55%,#06070b 100%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 22%, #000 0%, transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 22%, #000 0%, transparent 72%);
+}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  background:rgba(7,8,13,.72);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar .inner{
+  display:flex;align-items:center;gap:14px;
+  height:62px;max-width:var(--max);margin:0 auto;padding:0 22px;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:15px;letter-spacing:-.01em}
+.brand .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pickle),var(--muse));
+  box-shadow:0 0 14px rgba(120,220,255,.5);
+}
+.brand small{display:block;font-size:11px;color:var(--muted2);font-weight:500;letter-spacing:.02em}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.lang{
+  display:flex;gap:4px;padding:4px;border:1px solid var(--line);
+  border-radius:999px;background:rgba(255,255,255,.04);margin-left:auto;
+}
+.nav + .lang{margin-left:6px}
+.lang button{
+  appearance:none;border:0;cursor:pointer;
+  padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+  color:var(--muted);background:transparent;letter-spacing:.04em;
+  transition:.18s;
+}
+.lang button[aria-pressed="true"]{
+  color:#06070b;background:linear-gradient(135deg,#d9f7e8,#fff);
+  box-shadow:0 2px 12px rgba(255,255,255,.16);
+}
+@media(max-width:760px){.nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 34px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(124,92,255,.32);
+  background:linear-gradient(120deg,rgba(87,227,154,.12),rgba(124,92,255,.14));
+  font-size:12px;letter-spacing:.14em;font-weight:700;color:#d9e2ff;text-transform:uppercase;
+}
+.hero h1{
+  margin:24px auto 0;max-width:18ch;
+  font-size:clamp(26px,5.2vw,58px);line-height:1.22;letter-spacing:-.035em;font-weight:850;
+}
+.hero h1 .grad{
+  background:linear-gradient(100deg,var(--pickle) 0%,#bff0ff 42%,var(--muse) 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{
+  margin:20px auto 0;max-width:60ch;color:var(--muted);font-size:clamp(15px,1.7vw,18px);
+}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:15px 26px;border-radius:14px;font-weight:750;font-size:15px;
+  border:1px solid transparent;transition:transform .16s ease, box-shadow .2s ease, background .2s;
+  will-change:transform;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-pickle{
+  color:#05130c;background:linear-gradient(135deg,#7bf0b4,#2fd18c);
+  box-shadow:0 10px 30px rgba(47,209,140,.28);
+}
+.btn-muse{
+  color:#0b0716;background:linear-gradient(135deg,#c4b5fd,#8b6bff);
+  box-shadow:0 10px 30px rgba(124,92,255,.30);
+}
+.btn-ghost{color:var(--text);background:rgba(255,255,255,.05);border-color:var(--line)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.chip{
+  font-size:12.5px;color:var(--muted);padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line-soft);background:rgba(255,255,255,.03);
+}
+.chip b{color:var(--text);font-weight:700}
+
+/* ---------- sections ---------- */
+section{padding:64px 0;scroll-margin-top:80px}
+.sec-head{max-width:640px;margin-bottom:34px}
+.kicker{
+  font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;
+  display:inline-flex;gap:10px;align-items:center;
+}
+.kicker::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+.kicker.k-pickle{color:var(--pickle)}
+.kicker.k-muse{color:var(--muse)}
+.kicker.k-tip{color:var(--gold)}
+h2{margin:12px 0 0;font-size:clamp(23px,3.2vw,34px);line-height:1.32;letter-spacing:-.025em;font-weight:820}
+.sec-head p{margin:12px 0 0;color:var(--muted);font-size:15.5px}
+
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  padding:26px;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.grid{display:grid;gap:16px}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feature h3{margin:16px 0 8px;font-size:17px;letter-spacing:-.015em;font-weight:750}
+.feature p{margin:0;color:var(--muted);font-size:14.5px}
+.ico{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  font-size:18px;font-weight:800;letter-spacing:-.02em;
+  border:1px solid var(--line);
+}
+.ico.p{color:var(--pickle);background:rgba(87,227,154,.12)}
+.ico.m{color:var(--muse);background:rgba(167,139,250,.14)}
+.ico.t{color:var(--gold);background:rgba(255,207,107,.12)}
+
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{
+  position:relative;padding:0 0 22px 46px;counter-increment:s;
+}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);
+  position:absolute;left:0;top:1px;
+  width:30px;height:30px;border-radius:10px;
+  display:grid;place-items:center;
+  font-size:12.5px;font-weight:800;
+  color:#cfe3ff;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);
+}
+.steps li::after{
+  content:"";position:absolute;left:15px;top:34px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,var(--line),transparent);
+}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.steps span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.steps.muse li::before{color:#e6dcff;background:rgba(167,139,250,.13);border-color:rgba(167,139,250,.28)}
+
+.note{
+  margin-top:18px;padding:14px 16px;border-radius:14px;
+  background:rgba(255,207,107,.07);border:1px solid rgba(255,207,107,.22);
+  color:#f0e2c4;font-size:13.6px;
+}
+.note b{color:#ffe3a8}
+
+/* link pill */
+.linkbox{
+  margin-top:18px;padding:16px 18px;border-radius:16px;
+  background:rgba(255,255,255,.04);border:1px dashed var(--line);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.linkbox .url{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px;color:#d6ffe8;word-break:break-all;flex:1 1 200px;
+}
+.mini{
+  appearance:none;border:1px solid var(--line);cursor:pointer;
+  background:rgba(255,255,255,.06);color:var(--text);
+  padding:9px 14px;border-radius:11px;font-size:12.5px;font-weight:700;
+  font-family:inherit;transition:.16s;
+}
+.mini:hover{background:rgba(255,255,255,.12)}
+
+/* code card */
+.codecard{
+  position:relative;overflow:hidden;
+  border-radius:var(--radius);
+  border:1px solid rgba(167,139,250,.30);
+  background:
+    radial-gradient(600px 240px at 10% 0%, rgba(167,139,250,.22), transparent 70%),
+    radial-gradient(500px 240px at 95% 100%, rgba(87,227,154,.14), transparent 70%),
+    rgba(255,255,255,.035);
+  padding:26px;
+}
+.codecard .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#cbb8ff;font-weight:800}
+.code{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin:14px 0 12px;padding:18px 20px;border-radius:16px;
+  background:rgba(6,7,12,.62);border:1px solid rgba(255,255,255,.10);
+}
+.code .val{
+  font-family:ui-monospace,SFMono-Regular,Menlo,DejaVu Sans Mono,monospace;
+  font-size:clamp(24px,4.6vw,34px);font-weight:800;letter-spacing:.22em;
+  color:#fff;
+  text-shadow:0 0 26px rgba(167,139,250,.55);
+}
+.copy{
+  appearance:none;cursor:pointer;border:0;
+  padding:12px 18px;border-radius:12px;font-weight:800;font-size:13px;font-family:inherit;
+  color:#0b0716;background:linear-gradient(135deg,#d6c9ff,#a78bfa);
+  transition:transform .15s, filter .2s;white-space:nowrap;
+}
+.copy:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.codecard p{margin:0;color:#cfc7e8;font-size:14px}
+.codecard .big{font-size:15px;color:#fff;font-weight:700}
+@media(max-width:420px){.code{flex-direction:column;align-items:flex-start}}
+
+/* tips */
+.tip{position:relative;padding-top:30px}
+.tip .num{
+  position:absolute;top:22px;right:24px;font-size:12px;font-weight:800;
+  color:var(--muted2);letter-spacing:.1em;
+}
+.tip h3{margin:0 0 8px;font-size:16.5px;font-weight:760;letter-spacing:-.012em}
+.tip p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft);padding:40px 0 60px;margin-top:40px}
+.foot{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;color:var(--muted2);font-size:13px}
+.foot a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.2)}
+.disclaimer{margin-top:14px;font-size:12.5px;color:var(--muted2);max-width:70ch}
+
+/* language visibility */
+html[data-lang="kr"] .en{display:none!important}
+html[data-lang="en"] .ko{display:none!important}
+html[data-lang="en"] .steps b,html[data-lang="en"] .hero h1{letter-spacing:-.02em}
+html[data-lang="en"] .hero h1{max-width:24ch;font-size:clamp(27px,4.6vw,50px)}
+@media(max-width:430px){
+  .brand small{display:none}
+  .topbar .inner{gap:8px;padding:0 14px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:64px}
+  .hero h1{font-size:25px}
+  .hero h1 .grad{white-space:nowrap}
+  .card{padding:20px}
+}
+
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:700;
+  background:#101422;border:1px solid var(--line);color:#e9fff2;
+  opacity:0;pointer-events:none;transition:.25s;z-index:99;
+  box-shadow:0 14px 40px rgba(0,0,0,.5);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>
+        AI <span class="ko">비서 시작 가이드</span><span class="en">Assistant Starter Guide</span>
+        <small>PICKLE AI + MUSE AI</small>
+      </span>
+    </div>
+    <nav class="nav">
+      <a href="#pickle"><span class="ko">피클 AI</span><span class="en">Pickle AI</span></a>
+      <a href="#muse"><span class="ko">뮤즈 AI</span><span class="en">Muse AI</span></a>
+      <a href="#tips"><span class="ko">실전 꿀팁</span><span class="en">Tips</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="kr" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div class="eyebrow">PICKLE AI &nbsp;+&nbsp; MUSE AI</div>
+    <h1>
+      <span class="ko">질문만 하는 AI에서,<br><span class="grad">대신 일하는 내 AI 비서</span>로</span>
+      <span class="en">From an AI you only ask,<br>to <span class="grad">an AI that works for you</span></span>
+    </h1>
+    <p class="sub">
+      <span class="ko">아침 브리핑부터 웹 검색, 신청, 반복 업무까지 알아서 처리하는 개인 AI 에이전트. 피클 AI와 뮤즈 AI를 3분이면 시작할 수 있습니다.</span>
+      <span class="en">A personal AI agent that handles your morning brief, web research, sign-ups and repetitive work. Get started with Pickle AI and Muse AI in about 3 minutes.</span>
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-pickle" href="https://pickle.com/i/TMPB74VCSTYV" target="_blank" rel="noopener">
+        <span class="ko">피클 AI 시작하기</span><span class="en">Start with Pickle AI</span>
+      </a>
+      <a class="btn btn-muse" href="https://muse.ai/join" target="_blank" rel="noopener">
+        <span class="ko">뮤즈 AI 가입하기</span><span class="en">Join Muse AI</span>
+      </a>
+    </div>
+    <div class="chips">
+      <span class="chip"><b class="ko">3분</b><b class="en">3 min</b> <span class="ko">가입</span><span class="en">sign-up</span></span>
+      <span class="chip"><b>48h</b> <span class="ko">안에 코드 입력</span><span class="en">invite code window</span></span>
+      <span class="chip"><b class="ko">10억</b><b class="en">1B</b> <span class="ko">Muse 토큰</span><span class="en">Muse tokens</span></span>
+    </div>
+  </div>
+
+  <!-- PICKLE -->
+  <section id="pickle" class="wrap">
+    <div class="sec-head">
+      <div class="kicker k-pickle">01 / PICKLE AI</div>
+      <h2>
+        <span class="ko">말만 걸면 알아서 움직이는 개인 비서</span>
+        <span class="en">A personal assistant that moves when you speak</span>
+      </h2>
+      <p>
+        <span class="ko">채팅이나 음성으로 부탁하면 일정 확인부터 웹 작업까지 대신 처리합니다. 앱을 켜 두지 않아도 정해 둔 시간에 알아서 챙깁니다.</span>
+        <span class="en">Ask by chat or voice and it takes over, from checking your day to finishing web tasks. It also shows up on its own at the times you set.</span>
+      </p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card feature">
+        <div class="ico p">01</div>
+        <h3><span class="ko">매일 아침 브리핑</span><span class="en">Morning brief</span></h3>
+        <p><span class="ko">일정, 날씨, 소식, 메일을 한 번에 정리해서 아침에 전달합니다.</span><span class="en">Your schedule, weather, news and mail, summarised and delivered each morning.</span></p>
+      </div>
+      <div class="card feature">
+        <div class="ico p">02</div>
+        <h3><span class="ko">웹 작업 대행</span><span class="en">Hands-off web tasks</span></h3>
+        <p><span class="ko">검색, 신청, 예약처럼 손이 가는 웹 작업을 대신 처리합니다.</span><span class="en">Searches, sign-ups and bookings get handled for you.</span></p>
+      </div>
+      <div class="card feature">
+        <div class="ico p">03</div>
+        <h3><span class="ko">반복 루틴 자동화</span><span class="en">Recurring routines</span></h3>
+        <p><span class="ko">매주 같은 요일, 같은 시간에 반복되는 일을 알아서 챙깁니다.</span><span class="en">Weekly jobs run on their own at the day and time you set.</span></p>
+      </div>
+      <div class="card feature">
+        <div class="ico p">04</div>
+        <h3><span class="ko">대화로 지시</span><span class="en">Just talk to it</span></h3>
+        <p><span class="ko">긴 설정 없이 말하거나 적으면 됩니다. 결과만 받아 보세요.</span><span class="en">No long setup. Say it or type it, then take the result.</span></p>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:26px">
+      <div class="card">
+        <h3 style="margin:0 0 18px;font-size:17px">
+          <span class="ko">가입 방법</span><span class="en">How to sign up</span>
+        </h3>
+        <ol class="steps">
+          <li>
+            <b><span class="ko">초대 링크 열기</span><span class="en">Open the invite link</span></b>
+            <span><span class="ko">아래 버튼을 누르면 앱 설치 화면으로 이어집니다.</span><span class="en">The button below takes you to the app install screen.</span></span>
+          </li>
+          <li>
+            <b><span class="ko">앱 설치 후 같은 링크 다시 열기</span><span class="en">Install, then open the link again</span></b>
+            <span><span class="ko">앱이 이미 설치되어 있다면 링크가 앱을 바로 엽니다.</span><span class="en">If the app is already installed, the link opens it directly.</span></span>
+          </li>
+          <li>
+            <b><span class="ko">가입 마무리하고 첫 부탁 남기기</span><span class="en">Finish signing up and ask for something</span></b>
+            <span><span class="ko">내일 아침 브리핑부터 부탁해 보세요. 첫 대화가 시작입니다.</span><span class="en">Ask for tomorrow morning's brief first. That first chat is the start.</span></span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:6px">
+        <div class="kicker k-pickle" style="font-size:11px">
+          <span class="ko">초대 링크</span><span class="en">Invite link</span>
+        </div>
+        <p style="margin:10px 0 0;color:var(--muted);font-size:14.5px">
+          <span class="ko">친구가 내 초대 링크로 가입을 마치면 두 사람 모두 한도 초기화 티켓을 받습니다.</span>
+          <span class="en">When a friend finishes signing up with your invite link, you both receive a full reset ticket.</span>
+        </p>
+        <a class="btn btn-pickle" style="margin-top:18px;justify-content:center" href="https://pickle.com/i/TMPB74VCSTYV" target="_blank" rel="noopener">
+          <span class="ko">초대 링크로 시작하기</span><span class="en">Start with the invite link</span>
+        </a>
+        <div style="margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#8ff0bd;word-break:break-all">pickle.com/i/TMPB74VCSTYV</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSE -->
+  <section id="muse" class="wrap">
+    <div class="sec-head">
+      <div class="kicker k-muse">02 / MUSE AI</div>
+      <h2>
+        <span class="ko">내 전용 클라우드 컴퓨터에서 일하는 AI</span>
+        <span class="en">An AI that works on its own cloud computer</span>
+      </h2>
+      <p>
+        <span class="ko">웹 작업, 리서치, 문서 정리, 반복 업무를 내 클라우드 컴퓨터에서 대신 처리합니다. 내 PC를 켜 두지 않아도 일이 진행됩니다.</span>
+        <span class="en">Web tasks, research, documents and repetitive work run on your own cloud computer, even while your laptop is off.</span>
+      </p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card feature">
+        <div class="ico m">01</div>
+        <h3><span class="ko">클라우드 컴퓨터</span><span class="en">Cloud computer</span></h3>
+        <p><span class="ko">내 PC를 켜 두지 않아도 AI가 자기 컴퓨터에서 작업합니다.</span><span class="en">The AI works on its own machine, not on your PC.</span></p>
+      </div>
+      <div class="card feature">
+        <div class="ico m">02</div>
+        <h3><span class="ko">웹 작업과 리서치</span><span class="en">Web work and research</span></h3>
+        <p><span class="ko">여러 사이트를 오가며 조사하고 필요한 내용을 모읍니다.</span><span class="en">It moves across sites, researches, and collects what you need.</span></p>
+      </div>
+      <div class="card feature">
+        <div class="ico m">03</div>
+        <h3><span class="ko">문서 정리</span><span class="en">Documents</span></h3>
+        <p><span class="ko">모은 내용을 읽기 좋은 문서 형태로 정리해 돌려줍니다.</span><span class="en">Collected material comes back as a clean, readable document.</span></p>
+      </div>
+      <div class="card feature">
+        <div class="ico m">04</div>
+        <h3><span class="ko">반복 업무 자동화</span><span class="en">Repetitive work</span></h3>
+        <p><span class="ko">같은 작업을 매번 시키지 않아도 되게 만들어 둘 수 있습니다.</span><span class="en">Set a job once and stop asking for it every time.</span></p>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:26px">
+      <!-- KR steps -->
+      <div class="card ko">
+        <h3 style="margin:0 0 18px;font-size:17px">한국 PC 웹 가입 방법, 3분 컷</h3>
+        <ol class="steps muse">
+          <li>
+            <b>인증 코드 받을 메일함 미리 열어 두기</b>
+            <span>3분 타이머가 돌기 때문에 시간 절약이 필요합니다. 네이버 메일은 안 될 수 있어 구글 메일을 권장합니다.</span>
+          </li>
+          <li>
+            <b>browserling.com 접속</b>
+            <span>내 PC 브라우저에서 browserling.com을 엽니다.</span>
+          </li>
+          <li>
+            <b>가운데 주소창에 muse.ai/join 입력 후 Test now! 클릭</b>
+            <span>원격 브라우저에서 뮤즈 가입 페이지가 열립니다.</span>
+          </li>
+          <li>
+            <b>원격 크롬 화면이 뜨면 가입할 이메일 입력 후 Continue</b>
+            <span>실제로 쓰는 이메일을 입력하세요. 인증 코드가 그 메일로 갑니다.</span>
+          </li>
+          <li>
+            <b>메일로 날아온 인증 코드 6자리 입력하면 가입 완료</b>
+            <span>미리 열어 둔 메일함에서 코드를 확인해 넣으면 끝입니다.</span>
+          </li>
+        </ol>
+        <div class="note">
+          <b>가입 후</b> browserling 창은 닫으세요. 내 PC 크롬이나 사파리에서 muse.ai에 접속해 로그인하면 한국에서도 정상 작동합니다.
+        </div>
+      </div>
+      <div class="card en">
+        <h3 style="margin:0 0 18px;font-size:17px">Signing up outside Korea, 3 minutes</h3>
+        <ol class="steps muse">
+          <li>
+            <b>Open muse.ai/join</b>
+            <span>Use Chrome or Safari on your computer. No extra tools needed.</span>
+          </li>
+          <li>
+            <b>Keep your inbox open in another tab</b>
+            <span>The verification code comes with a 3-minute timer, so you want the mail tab ready before you start.</span>
+          </li>
+          <li>
+            <b>Enter your email and click Continue</b>
+            <span>Use the address you actually read. The code goes there.</span>
+          </li>
+          <li>
+            <b>Type the 6-digit code from your mail</b>
+            <span>That completes the sign-up.</span>
+          </li>
+          <li>
+            <b>Log in at muse.ai and start your first task</b>
+            <span>Sign in on any browser, then hand over the first job.</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- code card -->
+      <div class="codecard">
+        <div class="lbl"><span class="ko">초대 코드</span><span class="en">Invite code</span></div>
+        <div class="code">
+          <span class="val" id="invite-code">LMIQHE</span>
+          <button class="copy" type="button" id="copy-code">
+            <span class="ko">코드 복사</span><span class="en">Copy code</span>
+          </button>
+        </div>
+        <p class="big">
+          <span class="ko">가입 후 48시간 안에 설정에서 코드를 입력하세요.</span>
+          <span class="en">Enter the code in Settings within 48 hours of signing up.</span>
+        </p>
+        <p style="margin-top:10px">
+          <span class="ko">코드를 넣으면 서로 Muse 토큰 10억 개를 받습니다. 시간이 지나면 코드는 쓸 수 없으니 가입 직후에 바로 넣어 두세요.</span>
+          <span class="en">Both sides receive 1 billion Muse tokens. The code stops working after the 48-hour window, so enter it right after you sign up.</span>
+        </p>
+        <div class="linkbox" style="border-color:rgba(255,255,255,.14)">
+          <span class="url">muse.ai/join</span>
+          <a class="mini" href="https://muse.ai/join" target="_blank" rel="noopener">
+            <span class="ko">가입 페이지 열기</span><span class="en">Open join page</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" class="wrap">
+    <div class="sec-head">
+      <div class="kicker k-tip">03 / TIPS</div>
+      <h2><span class="ko">잘 쓰는 사람들의 실전 꿀팁</span><span class="en">Tips from people who use it well</span></h2>
+      <p>
+        <span class="ko">기능을 다 외울 필요는 없습니다. 부탁하는 방식만 바꿔도 결과가 달라집니다.</span>
+        <span class="en">You do not need to learn every feature. Changing how you ask changes the result.</span>
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card tip">
+        <div class="num">01</div>
+        <h3><span class="ko">명령 대신 결과를 맡기기</span><span class="en">Ask for the outcome</span></h3>
+        <p>
+          <span class="ko">어떻게 할지보다 무엇을 받고 싶은지 말하세요. 결과와 기한을 주면 알아서 순서를 짭니다.</span>
+          <span class="en">Say what you want to end up with, and by when. It will figure out the steps.</span>
+        </p>
+      </div>
+      <div class="card tip">
+        <div class="num">02</div>
+        <h3><span class="ko">승인과 보안 설정 먼저 확인하기</span><span class="en">Check approvals first</span></h3>
+        <p>
+          <span class="ko">결제나 가입처럼 되돌리기 어려운 일은 승인을 거치게 해 두면 마음이 편합니다.</span>
+          <span class="en">For anything hard to undo, keep an approval step in place. Then you can hand over more.</span>
+        </p>
+      </div>
+      <div class="card tip">
+        <div class="num">03</div>
+        <h3><span class="ko">반복되는 일은 한 번만 말하기</span><span class="en">Say the repeat once</span></h3>
+        <p>
+          <span class="ko">매주 같은 요일 반복되는 일은 한 번 말해 두면 정해 둔 시간에 계속 챙깁니다.</span>
+          <span class="en">Weekly jobs you set once keep running at the day and time you chose.</span>
+        </p>
+      </div>
+      <div class="card tip">
+        <div class="num">04</div>
+        <h3><span class="ko">결과물은 한 번 검수하기</span><span class="en">Check the output once</span></h3>
+        <p>
+          <span class="ko">초안은 초안입니다. 보내기 전에 숫자와 링크는 직접 확인하세요.</span>
+          <span class="en">A draft is a draft. Verify numbers and links before you send it anywhere.</span>
+        </p>
+      </div>
+      <div class="card tip">
+        <div class="num">05</div>
+        <h3><span class="ko">짧게 자주 부탁하기</span><span class="en">Short and often</span></h3>
+        <p>
+          <span class="ko">긴 지시 하나보다 짧은 지시 여러 개가 정확합니다. 중간에 방향을 고치기도 쉽습니다.</span>
+          <span class="en">Several short asks beat one long brief, and they are easier to correct midway.</span>
+        </p>
+      </div>
+      <div class="card tip">
+        <div class="num">06</div>
+        <h3><span class="ko">두 개를 같이 쓰기</span><span class="en">Use both together</span></h3>
+        <p>
+          <span class="ko">일정과 생활은 피클에, 조사와 문서 작업은 뮤즈에 맡기면 역할이 겹치지 않습니다.</span>
+          <span class="en">Keep planning and daily life in Pickle, research and documents in Muse. The roles stop overlapping.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="ko">AI 비서 시작 가이드</span><span class="en">Assistant Starter Guide</span>
+        <div class="disclaimer">
+          <span class="ko">이 페이지에는 개인 추천 링크가 포함되어 있습니다. 피클 초대 링크로 가입하거나 뮤즈 가입 후 48시간 안에 초대 코드를 입력하면 양쪽에 혜택이 지급됩니다. 화면과 혜택 조건은 서비스 사정에 따라 달라질 수 있습니다.</span>
+          <span class="en">This page contains personal referral links. Signing up with the Pickle invite link, or entering the Muse code within 48 hours of joining, gives both sides the stated benefit. Screens and benefit conditions may change.</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <a href="https://pickle.com/i/TMPB74VCSTYV" target="_blank" rel="noopener">Pickle</a>
+        <a href="https://muse.ai/join" target="_blank" rel="noopener">Muse</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="ko">복사했습니다</span><span class="en">Code copied</span></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('[data-lang-btn]');
+  function apply(lang){
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'ko');
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
+    });
+    try { localStorage.setItem('guide-lang', lang); } catch(e){}
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.langBtn); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('guide-lang'); } catch(e){}
+  if (saved === 'en' || saved === 'kr') apply(saved);
+  else if ((navigator.language || 'ko').toLowerCase().indexOf('ko') !== 0) apply('en');
+
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(){
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showToast, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  var copyBtn = document.getElementById('copy-code');
+  copyBtn.addEventListener('click', function(){
+    copyText(document.getElementById('invite-code').textContent.trim());
+  });
+})();
+</script>
+</body>
+</html>
