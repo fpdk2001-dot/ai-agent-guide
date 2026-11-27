@@ -143,6 +143,19 @@ a{color:inherit;text-decoration:none}
 }
 .chip b{color:var(--text);font-weight:700}
 
+/* ---------- hashtag tags ---------- */
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.tags .tag{
+  font-size:12px;font-weight:650;line-height:1;letter-spacing:.01em;
+  padding:8px 13px;border-radius:999px;white-space:nowrap;
+  color:var(--muted2);border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.028);
+  transition:color .18s,border-color .18s,background .18s;
+}
+.tags .tag:hover{color:var(--text);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.tags .tag.p{color:#a6efc7;border-color:rgba(87,227,154,.26);background:rgba(87,227,154,.085)}
+.tags .tag.m{color:#cfc2ff;border-color:rgba(167,139,250,.28);background:rgba(167,139,250,.095)}
+
 /* ---------- sections ---------- */
 section{padding:64px 0;scroll-margin-top:80px}
 .sec-head{max-width:640px;margin-bottom:34px}
@@ -377,6 +390,13 @@ html[data-lang="en"] .hero h1{max-width:24ch;font-size:clamp(27px,4.6vw,50px)}
       <span class="chip"><b class="ko">3분</b><b class="en">3 min</b> <span class="ko">가입</span><span class="en">sign-up</span></span>
       <span class="chip"><b>48h</b> <span class="ko">안에 코드 입력</span><span class="en">invite code window</span></span>
       <span class="chip"><b class="ko">10억</b><b class="en">1B</b> <span class="ko">Muse 토큰</span><span class="en">Muse tokens</span></span>
+    </div>
+    <div class="tags" aria-label="Hashtags">
+      <span class="tag p">#AI비서</span>
+      <span class="tag">#AI에이전트</span>
+      <span class="tag p">#피클AI</span>
+      <span class="tag m">#뮤즈AI</span>
+      <span class="tag">#AIAssistant</span>
     </div>
   </div>
 
@@ -761,6 +781,13 @@ html[data-lang="en"] .hero h1{max-width:24ch;font-size:clamp(27px,4.6vw,50px)}
         <div class="disclaimer">
           <span class="ko">이 페이지에는 개인 추천 링크가 포함되어 있습니다. 피클 초대 링크로 가입하거나 뮤즈 가입 후 48시간 안에 초대 코드를 입력하면 양쪽에 혜택이 지급됩니다. 화면과 혜택 조건은 서비스 사정에 따라 달라질 수 있습니다.</span>
           <span class="en">This page contains personal referral links. Signing up with the Pickle invite link, or entering the Muse code within 48 hours of joining, gives both sides the stated benefit. Screens and benefit conditions may change.</span>
+        </div>
+        <div class="tags" style="justify-content:flex-start;margin-top:16px">
+          <span class="tag">#AI비서</span>
+          <span class="tag">#AI에이전트</span>
+          <span class="tag">#피클AI</span>
+          <span class="tag">#뮤즈AI</span>
+          <span class="tag">#AIAssistant</span>
         </div>
       </div>
       <div style="display:flex;gap:16px;align-items:flex-start">
